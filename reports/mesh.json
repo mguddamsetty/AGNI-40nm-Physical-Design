@@ -1,0 +1,20 @@
+{
+  "view": "Nangate45, single supply, M6 and M7 planning only",
+  "pitch_um": 22.4,
+  "width_um": 1.2,
+  "rails": {
+    "VDD": {
+      "vertical": 29,
+      "horizontal": 16,
+      "candidate_sites": 440,
+      "connected_stripe_graph": true
+    },
+    "VSS": {
+      "vertical": 29,
+      "horizontal": 16,
+      "candidate_sites": 440,
+      "connected_stripe_graph": true
+    }
+  },
+  "scope": "Candidate via intersections only. No pad sources, local PG, switches, vias or rail analysis."
+}

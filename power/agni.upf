@@ -1,0 +1,92 @@
+# Block-level UPF intent at agni scope, prior to hierarchy flattening.
+# Bind library isolation, level shifter, always-on buffer and switch cells
+# in the site flow. Verify the elaborator's generate-block delimiters and
+# connect the physical SRAM power pins in the technology-specific mapping.
+# The external PMU drives sleep_* ports in this power-aware view only.
+
+create_power_domain PD_TOP -include_scope
+create_power_domain PD_lc3      -elements {uCpu}
+create_power_domain PD_cipher   -elements {uCipher}
+create_power_domain PD_megatron -elements {uImage}
+create_power_domain PD_dmac     -elements {uDma uTransform}
+create_power_domain PD_mbist    -elements {uBist}
+
+# Keep the data arrays powered independently of the processing engines.
+# The dedicated test SRAM is in PD_mbist together with its sequencer.
+set cipherMems {uCipher/uEncInput uCipher/uDecInput uCipher/uEncOutput uCipher/uDecOutput}
+set imageMems {uImage/histogram}
+for {set k 0} {$k < 5} {incr k} {
+    lappend imageMems [format {uImage/tile[%d].captureMem} $k]
+    lappend imageMems [format {uImage/tile[%d].resultMem} $k]
+}
+set dmaMems {uTransform/sourceMem uTransform/destMem}
+for {set k 0} {$k < 16} {incr k} {
+    lappend dmaMems [format {uDma/bank[%d].mem} $k]
+}
+create_power_domain PD_cipher_macros   -elements $cipherMems
+create_power_domain PD_megatron_macros -elements $imageMems
+create_power_domain PD_dmac_macros     -elements $dmaMems
+
+foreach rail {VDDH VDDL VSS} {
+    create_supply_port $rail -domain PD_TOP -direction in
+    create_supply_net $rail -domain PD_TOP
+    connect_supply_net $rail -ports [list $rail]
+}
+set_domain_supply_net PD_TOP -primary_power_net VDDH -primary_ground_net VSS
+foreach pd {PD_mbist PD_cipher_macros PD_megatron_macros PD_dmac_macros} {
+    create_supply_net VDDH -domain $pd -reuse
+    create_supply_net VSS -domain $pd -reuse
+    set_domain_supply_net $pd -primary_power_net VDDH -primary_ground_net VSS
+}
+add_port_state VDDH -state {HV 1.18}
+add_port_state VDDL -state {LV 1.10}
+add_port_state VSS  -state {GND 0.00}
+
+# Quiesce and drain requests, assert isolate[bit], then assert sleep.
+# On wake release sleep, wait for rail stability, apply synchronous reset
+# with all clocks available, then release isolation. Global reset also
+# resets the live engines. This policy has no logic retention.
+set agniSupplies {VDDH VDDL VSS}
+foreach {block bit rail voltage} {
+    lc3      0 VDDL 1.10
+    cipher   1 VDDH 1.18
+    megatron 2 VDDH 1.18
+    dmac     3 VDDH 1.18
+} {
+    set pd PD_$block
+    set sw SW_$block
+    set switched VDD_SW_$block
+    create_supply_net VSS -domain $pd -reuse
+    create_supply_net $rail -domain $pd -reuse
+    create_supply_net $switched -domain $pd
+    set_domain_supply_net $pd -primary_power_net $switched -primary_ground_net VSS
+    create_logic_port sleep_$block -direction in
+    create_power_switch $sw -domain $pd \
+        -input_supply_port [list VIN $rail] \
+        -output_supply_port [list VOUT $switched] \
+        -control_port [list SLEEP sleep_$block] \
+        -on_state {ON VIN {!SLEEP}} -off_state {OFF {SLEEP}}
+    add_port_state $sw/VOUT -state [list ON $voltage] -state {OFF off}
+    lappend agniSupplies $sw/VOUT
+
+    # Clamp source outputs low, including active-high SRAM enables.
+    set_isolation ISO_$block -domain $pd -applies_to outputs \
+        -isolation_power_net VDDH -isolation_ground_net VSS -clamp_value 0
+    set_isolation_control ISO_$block -domain $pd -location parent \
+        -isolation_signal [format {isolate[%d]} $bit] -isolation_sense high
+}
+set_level_shifter LS_lc3_in -domain PD_lc3 -applies_to inputs \
+    -rule high_to_low -location self
+set_level_shifter LS_lc3_out -domain PD_lc3 -applies_to outputs \
+    -rule low_to_high -location parent
+
+# Columns after VSS follow the isolate bit order. Enumerate steady states
+# explicitly. Rail ramping and reset sequencing are PMU responsibilities.
+create_pst AGNI_PST -supplies $agniSupplies
+for {set mask 0} {$mask < 16} {incr mask} {
+    set states {HV LV GND}
+    for {set bit 0} {$bit < 4} {incr bit} {
+        lappend states [expr {($mask >> $bit) & 1 ? "OFF" : "ON"}]
+    }
+    add_pst_state [format {SLEEP_MASK_%X} $mask] -pst AGNI_PST -state $states
+}

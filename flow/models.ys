@@ -1,0 +1,3 @@
+read_liberty -ignore_miss_func -ignore_miss_dir -ignore_miss_data_latch pdk/nangate45/lib/NangateOpenCellLibrary_typical.lib
+write_verilog -noattr pdk/logic_cells.v
+

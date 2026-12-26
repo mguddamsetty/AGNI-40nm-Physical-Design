@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.gds binary
+*.sqlite binary
+*.png binary
+*.vcd -text
+*.lib -text
+*.lef -text
+*.lyp -text
+*.lyt -text
+*.rules -text
+

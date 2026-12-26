@@ -1,0 +1,40 @@
+PASS lc3_sum (10 words) LOOP=x3002
+PASS lc3_paths (34 words) NEG=x3004 FAIL=x3017 INVERT=x3018 HANDLER=x301A SEED=x301C PTR=x301D SAVE=x301E BUFFER=x301F BUFFEREND=x3020 FINAL=x3021
+PASS agni_mmio (116 words) BWAIT=x304E UWAIT=x3053 IWAIT=x305D RESULTS=x3069 CIPHER=x306A IMAGE=x306B DMA=x306C XFORM=x306D UART=x306E BIST=x306F SAMPLE=x3070 SRC=x3071 DST=x3072 PAYLOAD=x3073
+
+=== gate / tb_lc3 ===
+PASS LC3 image=0 stalls=0 fetches=37 data=3 stores=2 pc=300a
+PASS LC3 image=0 stalls=1 fetches=37 data=3 stores=2 pc=300a
+PASS LC3 image=1 stalls=0 fetches=28 data=11 stores=4 pc=3017
+PASS LC3 image=1 stalls=1 fetches=28 data=11 stores=4 pc=3017
+PASS LC3 image=2 stalls=0 fetches=1 data=0 stores=0 pc=3001
+PASS LC3 image=3 stalls=1 fetches=1 data=0 stores=0 pc=3001
+PASS LC3 reset during pending store
+verification/tb_lc3.sv:192: $finish called at 5550000 (1ps)
+
+=== gate / tb_aes ===
+AES command=1 cycles=278 result=69c4e0d86a7b0430d8cdb78070b4c55a
+AES command=3 cycles=328 result=00112233445566778899aabbccddeeff
+AES command=3 cycles=328 result=3243f6a8885a308d313198a2e0370734
+AES command=1 cycles=278 result=3925841d02dc09fbdc118597196a0b32
+AES command=5 cycles=9 result=69c4e0d86a7b0430d8cdb78070b4c55a
+AES command=7 cycles=9 result=00112233445566778899aabbccddeeff
+AES command=5 cycles=9 result=3925841d02dc09fbdc118597196a0b32
+AES command=7 cycles=9 result=3243f6a8885a308d313198a2e0370734
+PASS tb_aes
+verification/tb_aes.sv:135: $finish called at 14251000 (1ps)
+
+=== gate / tb_aes_system ===
+AES system decrypt=0 sysCycles=978 stores=8 polls=29
+AES system decrypt=1 sysCycles=1045 stores=8 polls=34
+PASS tb_aes_system
+verification/tb_aes_system.sv:140: $finish called at 20370000 (1ps)
+
+=== gate / tb_agni ===
+VCD info: dumpfile reports/agni_gate.vcd opened for output.
+AGNI mmio=0 sysCycles=102 fetches=37 iStalls=16 dStalls=6 reads=1 results=2
+PASS sum=55 reload+1=56 CPU isolation and stalled buses
+AGNI mmio=1 sysCycles=958 fetches=165 iStalls=87 dStalls=72 reads=14 results=18
+PASS selective isolation, DMA, transform, MBIST, UART 8N1, image and histogram
+PASS tb_agni
+verification/tb_agni.sv:182: $finish called at 10780000 (1ps)

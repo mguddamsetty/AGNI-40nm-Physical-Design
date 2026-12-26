@@ -1,0 +1,555 @@
+
+19. Printing statistics.
+
+=== aes128 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     3647        - wires
+     4373        - wire bits
+       19        - public wires
+      734        - public wire bits
+        8        - ports
+      389        - port bits
+     3630 5.69E+03 cells
+       54   57.456   AND2_X1
+       25    33.25   AND3_X1
+        6    9.576   AND4_X1
+      111   147.63   AOI211_X1
+      388  412.832   AOI21_X1
+      121  193.116   AOI221_X1
+       73  155.344   AOI222_X1
+      170    226.1   AOI22_X1
+      432 1.95E+03   DFF_X1
+       93   49.476   INV_X1
+       98  182.476   MUX2_X1
+      453  361.494   NAND2_X1
+      134  142.576   NAND3_X1
+        5     6.65   NAND4_X1
+      361  288.078   NOR2_X1
+       25     26.6   NOR3_X1
+        7     9.31   NOR4_X1
+       46    61.18   OAI211_X1
+      445   473.48   OAI21_X1
+       53   84.588   OAI221_X1
+        1    2.128   OAI222_X1
+       55    73.15   OAI22_X1
+       26   27.664   OR2_X1
+       12    15.96   OR3_X1
+        7   11.172   OR4_X1
+      245   391.02   XNOR2_X1
+      184  293.664   XOR2_X1
+        1        - submodules
+        1        -   aes_substitution
+
+   Chip area for module '\aes128': 5689.474000
+     of which used for sequential elements: 1953.504000 (34.34%)
+
+=== aes_pair ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1451        - wires
+     1980        - wire bits
+       23        - public wires
+      527        - public wire bits
+        7        - ports
+       44        - port bits
+     1466 2.47E+03 cells
+       31   32.984   AND2_X1
+        7     9.31   AND3_X1
+        1    1.596   AND4_X1
+      145   192.85   AOI211_X1
+      106  112.784   AOI21_X1
+       30    47.88   AOI221_X1
+       23   48.944   AOI222_X1
+       94   125.02   AOI22_X1
+      269 1.22E+03   DFF_X1
+      177   94.164   INV_X1
+       44   81.928   MUX2_X1
+       59   47.082   NAND2_X1
+       38   40.432   NAND3_X1
+        2     2.66   NAND4_X1
+      246  196.308   NOR2_X1
+       47   50.008   NOR3_X1
+        4     5.32   NOR4_X1
+       19    25.27   OAI211_X1
+       93   98.952   OAI21_X1
+        7     9.31   OAI22_X1
+        1    1.862   OAI33_X1
+       15    15.96   OR2_X1
+        3     3.99   OR3_X1
+        4    6.384   XNOR2_X1
+        1    1.596   XOR2_X1
+        5        - submodules
+        1        -   aes128
+        4        -   sram256x16
+
+   Chip area for module '\aes_pair': 2469.012000
+     of which used for sequential elements: 1216.418000 (49.27%)
+
+=== aes_substitution ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      713        - wires
+      727        - wire bits
+        3        - public wires
+       17        - public wire bits
+        3        - ports
+       17        - port bits
+      718  807.576 cells
+       17   18.088   AND2_X1
+        7     9.31   AND3_X1
+       58    77.14   AOI211_X1
+      113  120.232   AOI21_X1
+       28   44.688   AOI221_X1
+       16    21.28   AOI22_X1
+       12    6.384   INV_X1
+        4    7.448   MUX2_X1
+       76   60.648   NAND2_X1
+       38   40.432   NAND3_X1
+        3     3.99   NAND4_X1
+       72   57.456   NOR2_X1
+       23   24.472   NOR3_X1
+        4     5.32   NOR4_X1
+       60     79.8   OAI211_X1
+      107  113.848   OAI21_X1
+       31   49.476   OAI221_X1
+       19    25.27   OAI22_X1
+        8   14.896   OAI33_X1
+       10    10.64   OR2_X1
+        9    11.97   OR3_X1
+        1    1.596   OR4_X1
+        1    1.596   XNOR2_X1
+        1    1.596   XOR2_X1
+
+   Chip area for module '\aes_substitution': 807.576000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== agni ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      291        - wires
+      660        - wire bits
+       54        - public wires
+      423        - public wire bits
+       21        - ports
+      114        - port bits
+      321  295.792 cells
+       34   36.176   AND2_X1
+        2     2.66   AND3_X1
+        1    1.596   AND4_X1
+        1     1.33   AOI211_X1
+       16   17.024   AOI21_X1
+       32    42.56   AOI22_X1
+       87   46.284   INV_X1
+       20    15.96   NAND2_X1
+       19   20.216   NAND3_X1
+        1     1.33   NAND4_X1
+       51   40.698   NOR2_X1
+        5     5.32   NOR3_X1
+        1     1.33   NOR4_X1
+       16    21.28   OAI211_X1
+       16   17.024   OAI21_X1
+       17    22.61   OAI22_X1
+        1    1.064   OR2_X1
+        1     1.33   OR3_X1
+       10        - submodules
+        1        -   aes_pair
+        1        -   cont_uart_toplevel
+        1        -   dmac_mem_toplevel
+        1        -   lc3
+        1        -   mbist_prog
+        1        -   megatron
+        1        -   mem_data_trans_toplevel
+        3        -   mmio_cdc
+
+   Chip area for module '\agni': 295.792000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== cont_uart_toplevel ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      615        - wires
+      827        - wire bits
+       25        - public wires
+      151        - public wire bits
+        9        - ports
+       46        - port bits
+      651  980.742 cells
+       12   12.768   AND2_X1
+       11    14.63   AND3_X1
+       38    50.54   AOI211_X1
+       92   97.888   AOI21_X1
+       13   20.748   AOI221_X1
+        6   12.768   AOI222_X1
+       13    17.29   AOI22_X1
+       88  397.936   DFF_X1
+       93   49.476   INV_X1
+        2    3.724   MUX2_X1
+       31   24.738   NAND2_X1
+        5     5.32   NAND3_X1
+        2     2.66   NAND4_X1
+       73   58.254   NOR2_X1
+        9    9.576   NOR3_X1
+       12    15.96   NOR4_X1
+        3     3.99   OAI211_X1
+       81   86.184   OAI21_X1
+        3    4.788   OAI221_X1
+        3     3.99   OAI22_X1
+       18   19.152   OR2_X1
+        1     1.33   OR3_X1
+        2    3.192   OR4_X1
+       34   54.264   XNOR2_X1
+        6    9.576   XOR2_X1
+
+   Chip area for module '\cont_uart_toplevel': 980.742000
+     of which used for sequential elements: 397.936000 (40.57%)
+
+=== dmac_mem_toplevel ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1404        - wires
+     1859        - wire bits
+       36        - public wires
+      430        - public wire bits
+        7        - ports
+       44        - port bits
+     1435 2.03E+03 cells
+       65    69.16   AND2_X1
+       11    14.63   AND3_X1
+        6    9.576   AND4_X1
+       94   125.02   AOI211_X1
+      125      133   AOI21_X1
+        7   11.172   AOI221_X1
+       43   91.504   AOI222_X1
+      211   280.63   AOI22_X1
+      101  456.722   DFF_X1
+       65    34.58   INV_X1
+       24   44.688   MUX2_X1
+       81   64.638   NAND2_X1
+       25     26.6   NAND3_X1
+       47    62.51   NAND4_X1
+      168  134.064   NOR2_X1
+       28   29.792   NOR3_X1
+       35    46.55   NOR4_X1
+       28    37.24   OAI211_X1
+      108  114.912   OAI21_X1
+        4    6.384   OAI221_X1
+        1    2.128   OAI222_X1
+        3     3.99   OAI22_X1
+        6   11.172   OAI33_X1
+       39   41.496   OR2_X1
+        5     6.65   OR3_X1
+        3    4.788   OR4_X1
+       76  121.296   XNOR2_X1
+       26   41.496   XOR2_X1
+       16        - submodules
+       16        -   sram256x16
+
+   Chip area for module '\dmac_mem_toplevel': 2026.388000
+     of which used for sequential elements: 456.722000 (22.54%)
+
+=== lc3 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1560        - wires
+     1812        - wire bits
+       28        - public wires
+      263        - public wire bits
+       15        - ports
+      105        - port bits
+     1534  2346.12 cells
+       26   27.664   AND2_X1
+        4     5.32   AND3_X1
+        3    4.788   AND4_X1
+       48    63.84   AOI211_X1
+      168  178.752   AOI21_X1
+       40    63.84   AOI221_X1
+        1    2.128   AOI222_X1
+       16    21.28   AOI22_X1
+      206  931.532   DFF_X1
+      213  113.316   INV_X1
+       53   98.686   MUX2_X1
+      107   85.386   NAND2_X1
+       17   18.088   NAND3_X1
+        2     2.66   NAND4_X1
+      125    99.75   NOR2_X1
+       11   11.704   NOR3_X1
+        3     3.99   NOR4_X1
+       19    25.27   OAI211_X1
+      207  220.248   OAI21_X1
+        4    6.384   OAI221_X1
+        2    4.256   OAI222_X1
+      182   242.06   OAI22_X1
+        2    3.724   OAI33_X1
+       14   14.896   OR2_X1
+        3     3.99   OR3_X1
+        1    1.596   OR4_X1
+       41   65.436   XNOR2_X1
+       16   25.536   XOR2_X1
+
+   Chip area for module '\lc3': 2346.120000
+     of which used for sequential elements: 931.532000 (39.71%)
+
+=== mbist_prog ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      566        - wires
+      729        - wire bits
+       20        - public wires
+      155        - public wire bits
+        7        - ports
+       44        - port bits
+      582  946.694 cells
+       24   25.536   AND2_X1
+        2     2.66   AND3_X1
+        1    1.596   AND4_X1
+       40     53.2   AOI211_X1
+       77   81.928   AOI21_X1
+       11   17.556   AOI221_X1
+        5    10.64   AOI222_X1
+       32    42.56   AOI22_X1
+       86  388.892   DFF_X1
+       60    31.92   INV_X1
+       30    55.86   MUX2_X1
+       20    15.96   NAND2_X1
+       11   11.704   NAND3_X1
+        6     7.98   NAND4_X1
+       49   39.102   NOR2_X1
+       19   20.216   NOR3_X1
+        7     9.31   NOR4_X1
+        7     9.31   OAI211_X1
+       55    58.52   OAI21_X1
+        2    3.192   OAI221_X1
+        1    1.064   OR2_X1
+        4     5.32   OR3_X1
+        3    4.788   OR4_X1
+       24   38.304   XNOR2_X1
+        6    9.576   XOR2_X1
+        1        - submodules
+        1        -   sram256x16
+
+   Chip area for module '\mbist_prog': 946.694000
+     of which used for sequential elements: 388.892000 (41.08%)
+
+=== megatron ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      794        - wires
+     1140        - wire bits
+       31        - public wires
+      309        - public wire bits
+        7        - ports
+       44        - port bits
+      815 1.15E+03 cells
+       21   22.344   AND2_X1
+       14    18.62   AND3_X1
+        3    4.788   AND4_X1
+       28    37.24   AOI211_X1
+      112  119.168   AOI21_X1
+       10    15.96   AOI221_X1
+       26   55.328   AOI222_X1
+       76   101.08   AOI22_X1
+       69  312.018   DFF_X1
+       59   31.388   INV_X1
+       28   52.136   MUX2_X1
+       61   48.678   NAND2_X1
+       21   22.344   NAND3_X1
+        7     9.31   NAND4_X1
+       83   66.234   NOR2_X1
+       40    42.56   NOR3_X1
+       13    17.29   NOR4_X1
+        4     5.32   OAI211_X1
+       86   91.504   OAI21_X1
+        1    1.596   OAI221_X1
+       12    15.96   OAI22_X1
+        8    8.512   OR2_X1
+        7     9.31   OR3_X1
+        1    1.596   OR4_X1
+       19   30.324   XNOR2_X1
+        6    9.576   XOR2_X1
+       11        - submodules
+       11        -   sram256x16
+
+   Chip area for module '\megatron': 1150.184000
+     of which used for sequential elements: 312.018000 (27.13%)
+
+=== mem_data_trans_toplevel ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      409        - wires
+      567        - wire bits
+       21        - public wires
+      156        - public wire bits
+        7        - ports
+       44        - port bits
+      435   726.18 cells
+       22   23.408   AND2_X1
+        4     5.32   AND3_X1
+        1    1.596   AND4_X1
+       20     26.6   AOI211_X1
+       38   40.432   AOI21_X1
+        8   12.768   AOI221_X1
+       31   65.968   AOI222_X1
+       10     13.3   AOI22_X1
+       63  284.886   DFF_X1
+       48   25.536   INV_X1
+       32   59.584   MUX2_X1
+       21   16.758   NAND2_X1
+        2    2.128   NAND3_X1
+        6     7.98   NAND4_X1
+       43   34.314   NOR2_X1
+       10    10.64   NOR3_X1
+        5     6.65   NOR4_X1
+        2     2.66   OAI211_X1
+       41   43.624   OAI21_X1
+        1    1.596   OAI221_X1
+        4     5.32   OAI22_X1
+        2    2.128   OR2_X1
+        2     2.66   OR3_X1
+        2    3.192   OR4_X1
+       16   25.536   XNOR2_X1
+        1    1.596   XOR2_X1
+        2        - submodules
+        2        -   sram256x16
+
+   Chip area for module '\mem_data_trans_toplevel': 726.180000
+     of which used for sequential elements: 284.886000 (39.23%)
+
+=== mmio_cdc ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      209        - wires
+      285        - wire bits
+       19        - public wires
+       95        - public wire bits
+       12        - ports
+       88        - port bits
+      192    359.1 cells
+       69    91.77   AOI211_X1
+       48  217.056   DFF_X1
+       47   25.004   INV_X1
+        1    0.798   NAND2_X1
+       23   18.354   NOR2_X1
+        1     1.33   OAI211_X1
+        2    3.192   XNOR2_X1
+        1    1.596   XOR2_X1
+
+   Chip area for module '\mmio_cdc': 359.100000
+     of which used for sequential elements: 217.056000 (60.44%)
+
+=== sram256x16 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        6        - wires
+       43        - wire bits
+        6        - public wires
+       43        - public wire bits
+        6        - ports
+       43        - port bits
+        1 3.16E+03 cells
+        1 3.16E+03   fakeram45_256x16
+
+   Chip area for module '\sram256x16': 3155.026000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+    12197 1.26E+05 agni
+     1466 2.47E+03 aes_pair
+     3630 5.69E+03   aes128
+      718  807.576     aes_substitution
+        1 3.16E+03   sram256x16
+      651  980.742 cont_uart_toplevel
+     1435 2.03E+03 dmac_mem_toplevel
+        1 3.16E+03   sram256x16
+     1534  2346.12 lc3
+      582  946.694 mbist_prog
+        1 3.16E+03   sram256x16
+      815 1.15E+03 megatron
+        1 3.16E+03   sram256x16
+      435   726.18 mem_data_trans_toplevel
+        1 3.16E+03   sram256x16
+      192    359.1 mmio_cdc
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+    12281        - wires
+    16991        - wire bits
+      521        - public wires
+     4912        - public wire bits
+      331        - ports
+     2617        - port bits
+        -        - memories
+        -        - memory bits
+        -        - processes
+    12197 1.26E+05 cells
+      306  325.584   AND2_X1
+       87   115.71   AND3_X1
+       22   35.112   AND4_X1
+      790   1050.7   AOI211_X1
+     1235  1314.04   AOI21_X1
+      268  427.728   AOI221_X1
+      208  442.624   AOI222_X1
+      670    891.1   AOI22_X1
+     1458 6.59E+03   DFF_X1
+     1048  557.536   INV_X1
+      315   586.53   MUX2_X1
+      932  743.736   NAND2_X1
+      310   329.84   NAND3_X1
+       81   107.73   NAND4_X1
+     1340  1069.32   NOR2_X1
+      217  230.888   NOR3_X1
+       91   121.03   NOR4_X1
+      207   275.31   OAI211_X1
+     1239 1.32E+03   OAI21_X1
+       99  158.004   OAI221_X1
+        4    8.512   OAI222_X1
+      302   401.66   OAI22_X1
+       17   31.654   OAI33_X1
+      134  142.576   OR2_X1
+       47    62.51   OR3_X1
+       20    31.92   OR4_X1
+      466  743.736   XNOR2_X1
+      250      399   XOR2_X1
+       34 1.07E+05   fakeram45_256x16
+       10 1.25E+05 submodules
+        1 2.16E+04   aes_pair
+        1  980.742   cont_uart_toplevel
+        1 5.25E+04   dmac_mem_toplevel
+        1  2346.12   lc3
+        1  4101.72   mbist_prog
+        1 3.59E+04   megatron
+        1 7.04E+03   mem_data_trans_toplevel
+        3   1077.3   mmio_cdc
+
+   Chip area for top module '\agni': 125786.346000
+     of which used for sequential elements: 6593.076000 (5.24%)
+

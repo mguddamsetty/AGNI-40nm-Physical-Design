@@ -1,0 +1,31 @@
+{
+  "bench": "tb_agni",
+  "from_ns": 70.0,
+  "to_ns": 10780.0,
+  "timestamps": 4546,
+  "signals": 21,
+  "mismatches": 0,
+  "names": [
+    "ackData",
+    "ackInstr",
+    "cipherClk",
+    "dataAddr",
+    "dataIn",
+    "dataOut",
+    "dataReq",
+    "dataWrite",
+    "halted",
+    "imageClk",
+    "instrAddr",
+    "instrIn",
+    "instrReq",
+    "ioClk",
+    "isolate",
+    "pc",
+    "rst",
+    "runEnable",
+    "rx",
+    "sysClk",
+    "tx"
+  ]
+}

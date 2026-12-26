@@ -1,0 +1,97 @@
+{
+  "instances": 12197,
+  "srams": 34,
+  "flip_flops": 1458,
+  "nets": 14212,
+  "instance_pins": 48738,
+  "port_bits": 114,
+  "cell_area_um2": 125786.346,
+  "outline_um2": 213002.16,
+  "signal_hpwl_um": 677906.315,
+  "overlap_pairs": 0,
+  "off_grid": 0,
+  "out_of_bounds": 0,
+  "refinement": {
+    "swaps": 3178,
+    "hpwl_um_by_pass": [
+      761805.045,
+      738144.995,
+      721656.25,
+      710664.645,
+      699985.35,
+      692778.875,
+      686948.605,
+      681337.455,
+      677906.315
+    ],
+    "reduction_percent": 11.01
+  },
+  "blocks": [
+    {
+      "block": "top",
+      "instances": 321,
+      "srams": 0,
+      "area_um2": 295.792
+    },
+    {
+      "block": "uBist",
+      "instances": 583,
+      "srams": 1,
+      "area_um2": 4101.72
+    },
+    {
+      "block": "uCipher",
+      "instances": 5818,
+      "srams": 4,
+      "area_um2": 21586.166
+    },
+    {
+      "block": "uCipherLink",
+      "instances": 192,
+      "srams": 0,
+      "area_um2": 359.1
+    },
+    {
+      "block": "uCpu",
+      "instances": 1534,
+      "srams": 0,
+      "area_um2": 2346.12
+    },
+    {
+      "block": "uDma",
+      "instances": 1451,
+      "srams": 16,
+      "area_um2": 52506.804
+    },
+    {
+      "block": "uImage",
+      "instances": 826,
+      "srams": 11,
+      "area_um2": 35855.47
+    },
+    {
+      "block": "uImageLink",
+      "instances": 192,
+      "srams": 0,
+      "area_um2": 359.1
+    },
+    {
+      "block": "uTransform",
+      "instances": 437,
+      "srams": 2,
+      "area_um2": 7036.232
+    },
+    {
+      "block": "uUart",
+      "instances": 651,
+      "srams": 0,
+      "area_um2": 980.742
+    },
+    {
+      "block": "uUartLink",
+      "instances": 192,
+      "srams": 0,
+      "area_um2": 359.1
+    }
+  ]
+}

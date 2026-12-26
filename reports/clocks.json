@@ -1,0 +1,87 @@
+{
+  "stage": "clock distribution planning",
+  "platform": "Nangate45",
+  "method": "Bounding-box centers, separate DFF and SRAM branches, longest-axis median splits.",
+  "units": "Manhattan lengths in micrometres. Shared geometry counted per tree edge.",
+  "limits": "Instance centers and virtual roots. No buffers, RC, latency or skew analysis.",
+  "sinks": 1492,
+  "clocks": {
+    "sysClk": {
+      "layer": 220,
+      "dff": 543,
+      "sram": 19,
+      "sinks": 562,
+      "by_block": {
+        "uBist": 87,
+        "uCipherLink": 29,
+        "uCpu": 206,
+        "uDma": 117,
+        "uImageLink": 29,
+        "uTransform": 65,
+        "uUartLink": 29
+      },
+      "root_um": [
+        251.322,
+        211.4
+      ],
+      "edges": 1109,
+      "summed_edge_um": 7662.045,
+      "shortest_path_um": 383.127,
+      "longest_path_um": 499.243
+    },
+    "cipherClk": {
+      "layer": 221,
+      "dff": 720,
+      "sram": 4,
+      "sinks": 724,
+      "by_block": {
+        "uCipher": 705,
+        "uCipherLink": 19
+      },
+      "root_um": [
+        276.687,
+        297.85
+      ],
+      "edges": 1401,
+      "summed_edge_um": 5506.085,
+      "shortest_path_um": 249.242,
+      "longest_path_um": 268.128
+    },
+    "imageClk": {
+      "layer": 222,
+      "dff": 88,
+      "sram": 11,
+      "sinks": 99,
+      "by_block": {
+        "uImage": 80,
+        "uImageLink": 19
+      },
+      "root_um": [
+        539.647,
+        161.35
+      ],
+      "edges": 190,
+      "summed_edge_um": 1904.925,
+      "shortest_path_um": 175.608,
+      "longest_path_um": 261.542
+    },
+    "ioClk": {
+      "layer": 223,
+      "dff": 107,
+      "sram": 0,
+      "sinks": 107,
+      "by_block": {
+        "uUart": 88,
+        "uUartLink": 19
+      },
+      "root_um": [
+        524.875,
+        273.0
+      ],
+      "edges": 206,
+      "summed_edge_um": 619.575,
+      "shortest_path_um": 50.26,
+      "longest_path_um": 54.25
+    }
+  }
+}

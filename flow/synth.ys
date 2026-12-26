@@ -1,0 +1,18 @@
+# Execute from the project root. Keep subsystem names in the mapped design.
+read_liberty -lib -ignore_miss_func pdk/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_liberty -lib -ignore_miss_func pdk/nangate45/lib/fakeram45_256x16.lib
+read_verilog -DSYNTHESIS rtl/*.v
+hierarchy -check -top agni
+synth -top agni -noabc
+dfflibmap -liberty pdk/nangate45/lib/NangateOpenCellLibrary_typical.lib
+abc -liberty pdk/nangate45/lib/NangateOpenCellLibrary_typical.lib -D 1000
+clean -purge
+check -assert
+tee -o reports/mapped_area.rpt stat -liberty pdk/nangate45/lib/NangateOpenCellLibrary_typical.lib -liberty pdk/nangate45/lib/fakeram45_256x16.lib
+write_verilog -noattr -noexpr -nodec netlist/agni_mapped.v
+flatten
+clean -purge
+check -assert
+select -assert-count 34 t:fakeram45_256x16
+tee -o reports/structural_check.rpt check -assert
+write_json build/agni_flat.json
